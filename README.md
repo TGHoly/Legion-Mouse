@@ -1,6 +1,6 @@
 # Legion Mouse
 
-**Version 0.6.4 | Stability & Code Cleanup | Public Beta**
+**Version 0.6.7 | HID Stability Edition | Public Beta**
 
 An independent Windows utility designed for the Lenovo Legion Go Gen 1. Legion Mouse turns the built-in controllers into a customizable mouse and keyboard without requiring the trackpad or switching to hardware FPS Mode.
 
@@ -65,15 +65,14 @@ These are fresh-install defaults. Existing installations retain their saved mapp
 
 Use the tray menu to open Settings. The Mouse, Keys, Overlay and System sections provide controls for cursor behavior, mappings, display preferences and input engine selection. If upgrading from an earlier version, review the M2 mapping because its HID code was corrected in 0.6.4.
 
-## What's new in 0.6.4
+## What's new in 0.6.7
 
-- Corrected M2 mapping and added M3 mapping.
-- Unified RB / R1 / M1 naming.
-- Added a continuous 500 ms neutral check before activation.
-- Corrected a neutral-guard bypass when changing XInput slots.
-- Reduced periodic diagnostic logging to 15-second intervals.
-- Reused raw HID buffers and cleaned up unused code.
-- Added battery overlay visibility recovery and reduced locking in overlay updates.
+- Experimental HID report classification: 64-byte reports with ID `04` and byte index 2 equal to `A1` are candidates for controller input. Other report types are ignored; existing validation remains in place.
+- Input is released when valid reports stop for more than 120 ms. Recovery requires a fresh 500 ms neutral check.
+- A three-second valid-report timeout or removal of the selected device disables mouse mode. Unrelated device changes do not reset the selected controller.
+- Yellow mouse icon indicates waiting or recovery; green indicates ready; gray in the tray indicates OFF.
+- Expanded diagnostic logging for report classification and reset reasons.
+- Independent battery percentage overlay remains available even when mouse mode is OFF.
 
 ## Safety and troubleshooting
 
@@ -99,14 +98,17 @@ Exit Legion Mouse and uninstall **Legion Mouse Mode** through Windows Settings >
 | `Remove.ps1` | Uninstallation |
 | `EmergencyReset.cmd` / `Reset.ps1` | Emergency recovery |
 | `README-TH.txt` | Thai release instructions |
+| `CHANGELOG.txt` | Release changes |
 
 ## Testing status and known limitations
 
-Earlier versions were tested on a Legion Go Gen 1. Version 0.6.4 has not yet been compiled or runtime-tested on Windows by the AI development assistant. Its neutral guard and battery overlay changes are intended to address reported issues, but their effectiveness still needs hardware validation. The root cause of spontaneous WASD input after boot has not been established. FPS Mode, other devices and broad game compatibility remain unverified.
+Version 0.6.7 has been tested by the maintainer on a Legion Go Gen 1 during Windows startup, sleep/resume and gameplay in Heroes of Might and Magic: Olden Era. Initial results are encouraging, but long-term reliability and compatibility with other units and firmware versions remain unverified.
+
+The `A1` report signature is based on observed data, not an official Lenovo protocol specification. Exclusive fullscreen games may not display overlays. Other Legion Go models, hardware FPS Mode and anti-cheat compatibility have not been validated.
 
 ## Contributing
 
-Community feedback, bug reports and improvements are welcome. When reporting an issue, include the application version, device model, Windows version, controller mode, input engine, reproduction steps and relevant diagnostic information. Remove personal information from logs before sharing them.
+Community feedback, bug reports and improvements are welcome. When reporting an issue, include the application version, device model, Windows version, controller mode, input engine, reproduction steps and relevant diagnostic information. Use **Save Diagnostic Report** from the tray before exiting the application if a problem occurs. Remove personal information from logs before sharing them.
 
 ## License and disclaimer
 
